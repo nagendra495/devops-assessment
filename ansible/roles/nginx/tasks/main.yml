@@ -1,0 +1,43 @@
+---
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+- name: Install curl
+  apt:
+    name: curl
+    state: present
+
+- name: Install git
+  apt:
+    name: git
+    state: present
+
+- name: Install sudo
+  apt:
+    name: sudo
+    state: present
+
+- name: Install vim
+  apt:
+    name: vim
+    state: present
+
+- name: Install OpenSSH Server
+  apt:
+    name: openssh-server
+    state: present
+
+- name: Create ansible_user
+  user:
+    name: ansible_user
+    shell: /bin/bash
+    groups: sudo
+    append: yes
+
+- name: Give passwordless sudo
+  copy:
+    dest: /etc/sudoers.d/ansible_user
+    content: |
+      ansible_user ALL=(ALL) NOPASSWD:ALL
+    mode: "0440"

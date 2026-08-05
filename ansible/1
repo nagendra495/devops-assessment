@@ -1,0 +1,27 @@
+---
+- name: Install nginx
+  apt:
+    update_cache: yes
+    name: nginx
+    state: present
+
+- name: Create web root
+  file:
+    path: /var/www/html
+    state: directory
+    mode: '0755'
+
+- name: Deploy index page
+  template:
+    src: index.j2
+    dest: /var/www/html/index.html
+
+- name: Check if nginx is running
+  shell: pgrep nginx
+  register: nginx_status
+  ignore_errors: yes
+  changed_when: false
+
+- name: Start nginx
+  command: nginx
+  when: nginx_status.rc != 0
